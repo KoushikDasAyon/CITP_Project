@@ -1,0 +1,16 @@
+{
+  "name": "citp-movie-project",
+  "private": true,
+  "version": "1.0.0",
+  "description": "CIT/P portfolio: database + backend + frontend. 'npm run dev' starts backend and frontend together.",
+  "scripts": {
+    "install:all": "npm install && npm install --prefix backend && npm install --prefix frontend",
+    "dev:backend": "npm run dev --prefix backend",
+    "dev:frontend": "npm run dev --prefix frontend",
+    "dev": "concurrently -k -n backend,frontend \"npm run dev:backend\" \"npm run dev:frontend\"",
+    "test": "npm test --prefix backend && npm test --prefix frontend"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.0"
+  }
+}

@@ -1,0 +1,78 @@
+### Install the VS Code extension "REST Client" (humao.rest-client).
+### Then click "Send Request" above any request below. Start the server first (npm run dev).
+
+@base = http://localhost:3000/api
+
+### 1. Is the server alive?
+GET {{base}}/health
+
+### 2. Browse titles (paged)
+GET {{base}}/titles?pageSize=5
+
+### 3. One title (change the id to one you got from step 2)
+GET {{base}}/titles/tt0111161
+
+### 4. Search names
+GET {{base}}/names?q=hanks
+
+### 5. Register a user
+POST {{base}}/users
+Content-Type: application/json
+
+{ "username": "alice", "email": "alice@example.org", "password": "secret-pass-1" }
+
+### 6. Login (the token is saved for the requests below)
+# @name login
+POST {{base}}/auth/login
+Content-Type: application/json
+
+{ "username": "alice", "password": "secret-pass-1" }
+
+###
+@token = {{login.response.body.token}}
+
+### 7. Who am I?
+GET {{base}}/users/me
+Authorization: Bearer {{token}}
+
+### 8. Search titles (needs login; stored in search history)
+GET {{base}}/search/titles?q=love&pageSize=5
+Authorization: Bearer {{token}}
+
+### 9. Best-match keyword search (modes: exact, best, weighted)
+GET {{base}}/search/keywords?q=love war&mode=weighted
+Authorization: Bearer {{token}}
+
+### 10. Rate a title (use an id that exists in your data)
+PUT {{base}}/users/me/ratings/tt0111161
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{ "rating": 9 }
+
+### 11. Bookmark a title
+PUT {{base}}/users/me/bookmarks/titles/tt0111161
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{ "note": "watch on Friday" }
+
+### 12. My bookmarks, ratings, search history
+GET {{base}}/users/me/bookmarks/titles
+Authorization: Bearer {{token}}
+
+###
+GET {{base}}/users/me/ratings
+Authorization: Bearer {{token}}
+
+###
+GET {{base}}/users/me/search-history
+Authorization: Bearer {{token}}
+
+### 13. Without a token -> must be 401
+GET {{base}}/users/me/bookmarks/titles
+
+### 14. Co-players and typical words of an actor
+GET {{base}}/names/nm0000158/coplayers
+###
+GET {{base}}/names/nm0000158/words
