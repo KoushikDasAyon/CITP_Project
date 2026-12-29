@@ -1,3 +1,4 @@
+
 {
   "compilerOptions": {
     "target": "ES2022",
@@ -9,10 +10,11 @@
     "noEmit": true,
     "skipLibCheck": true,
     "isolatedModules": true,
-    "esModuleInterop": true,
     "types": ["vite/client"],
-    "baseUrl": ".",
-    "paths": { "@contract/*": ["../backend/src/*"] }
+    "paths": {
+      "@contract/*": ["../backend/src/*"]
+    }
   },
   "include": ["src", "tests", "../backend/src/dto.ts"]
 }
+
