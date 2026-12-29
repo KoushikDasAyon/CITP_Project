@@ -73,6 +73,7 @@ CREATE TABLE genre (
     genrename  varchar(50)  NOT NULL UNIQUE
 );
 
+-- This is a Junction Table
 CREATE TABLE title_genre (
     tconst   varchar(10) NOT NULL REFERENCES title(tconst) ON DELETE CASCADE,
     genreid  integer     NOT NULL REFERENCES genre(genreid),
