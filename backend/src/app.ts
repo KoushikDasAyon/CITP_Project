@@ -29,7 +29,8 @@ export function createApp(pool: Pool) {
     maxAge: 600,                                             // browser may cache preflight 10 min
   }));
   app.use(express.json({ limit: '10kb' }));
-
+  
+//Create API endpoint
   app.get('/api/health', (_req, res) => { res.json({ status: 'ok' }); });
   app.use('/api/auth', authRoutes(pool));
   app.use('/api/users', usersRoutes(pool));
